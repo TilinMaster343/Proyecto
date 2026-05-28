@@ -1,0 +1,301 @@
+/* =======================================================
+   1. VARIABLES DE COLOR EXACTAS (Basadas en tus fotos)
+   ======================================================= */
+:root {
+    --bg-dark: #080c16;        /* Azul marino súper oscuro (Fondo app) */
+    --card-main: #131b2c;      /* Azul marino un poco más claro (Tarjetas) */
+    --card-border: #1e293b;    /* Bordes sutiles */
+    
+    --blue: #1d4ed8;           /* Azul vibrante (Agua y Botón) */
+    --orange: #ea580c;         /* Naranja (Calorías) */
+    --purple: #9333ea;         /* Morado (Tiempo) */
+    --green: #10b981;          /* Verde (Locker y textos positivos) */
+    --red: #ef4444;            /* Rojo (Textos negativos) */
+    
+    --text-white: #f8fafc;
+    --text-gray: #94a3b8;
+}
+
+/* =======================================================
+   2. CONFIGURACIÓN BASE (El truco de pantalla de teléfono)
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* El fondo externo será negro para que resalte en computadoras */
+html {
+    background-color: #000000; 
+}
+
+/* El body actúa como la pantalla del celular */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    margin: 0 auto;
+    max-width: 414px; /* Ancho exacto de teléfono */
+    min-height: 100vh;
+    padding: 24px 20px 90px 20px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* Ocultar los saltos de línea sueltos de tu HTML */
+body > br { display: none; }
+.claseRutina br { display: none; }
+.progresoSemanal br { display: none; }
+
+/* =======================================================
+   3. SECCIÓN: BIENVENIDA
+   ======================================================= */
+.bienvenida {
+    color: var(--text-gray);
+    font-size: 14px;
+    margin-bottom: 24px;
+    text-transform: capitalize;
+}
+
+.bienvenida h1 {
+    color: var(--text-white);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+/* =======================================================
+   4. SECCIÓN: ESTADÍSTICAS (LOS 4 CUADROS)
+   ======================================================= */
+.estadisticas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cuadroAgua, .cuadroCalorias, .cuadroTiempo, .cuadroLocker {
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 115px;
+}
+
+.cuadroAgua { background-color: var(--blue); }
+.cuadroCalorias { background-color: var(--orange); }
+.cuadroTiempo { background-color: var(--purple); }
+.cuadroLocker { background-color: var(--green); cursor: pointer; }
+
+.estadisticas p {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.estadisticas > div > span:nth-of-type(2) {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: auto; 
+    margin-bottom: 4px;
+    display: block;
+}
+
+.estadisticas > div > span:nth-of-type(3) {
+    font-size: 11px;
+    opacity: 0.8;
+    display: block;
+}
+
+/* =======================================================
+   5. SECCIÓN: CLASE RUTINA
+   ======================================================= */
+.claseRutina {
+    background-color: var(--card-main);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 24px;
+}
+
+.claseRutina span { display: block; }
+
+/* Título de la rutina */
+.claseRutina > span:nth-of-type(1) { font-size: 18px; font-weight: 600; }
+
+/* Día de la rutina */
+.claseRutina > span:nth-of-type(2) {
+    color: var(--text-gray);
+    font-size: 13px;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* Nombre de los Ejercicios */
+.claseRutina > span:nth-of-type(3),
+.claseRutina > span:nth-of-type(5),
+.claseRutina > span:nth-of-type(7) {
+    font-weight: 500;
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+/* Detalle de las Series */
+.claseRutina > span:nth-of-type(4),
+.claseRutina > span:nth-of-type(6),
+.claseRutina > span:nth-of-type(8) {
+    color: var(--text-gray);
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+/* Simulación de porcentajes (Truco visual con CSS) */
+.claseRutina { position: relative; }
+.claseRutina::before {
+    content: "4 ejercicios";
+    position: absolute;
+    top: 36px; right: 20px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+/* Botón de Comenzar */
+.boton {
+    display: block;
+    text-align: center;
+    background-color: var(--blue);
+    color: var(--text-white);
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 30px;
+}
+
+/* Mensaje +1 ejercicio */
+.boton::before {
+    content: "+1 ejercicio más";
+    display: block;
+    color: var(--text-gray);
+    font-size: 13px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+/* =======================================================
+   6. SECCIÓN: PROGRESO SEMANAL (Con barras automáticas)
+   ======================================================= */
+.progresoSemanal {
+    background-color: var(--card-main);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 24px;
+}
+
+.progresoSemanal p {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.progresoSemanal span:nth-of-type(2),
+.progresoSemanal span:nth-of-type(3) {
+    display: block;
+    color: var(--text-white);
+    font-size: 13px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 12px; /* Espacio para dibujar la barra */
+}
+
+/* Fondo oscuro de las barras */
+.progresoSemanal span:nth-of-type(2)::before,
+.progresoSemanal span:nth-of-type(3)::before {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 6px;
+    background-color: #1e293b;
+    border-radius: 3px;
+}
+
+/* Barra Azul (Entrenamientos) */
+.progresoSemanal span:nth-of-type(2)::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 80%; /* Simula 4/5 */
+    height: 6px;
+    background-color: var(--blue);
+    border-radius: 3px;
+}
+
+/* Textos alineados a la derecha para las barras */
+.progresoSemanal span:nth-of-type(2) { display: flex; justify-content: space-between; }
+.progresoSemanal span:nth-of-type(2)::first-line { color: var(--text-gray); }
+
+/* Barra Verde (Meta Peso) */
+.progresoSemanal span:nth-of-type(3)::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 75%; /* Simula 75% */
+    height: 6px;
+    background-color: var(--green);
+    border-radius: 3px;
+}
+.progresoSemanal span:nth-of-type(3) { display: flex; justify-content: space-between; }
+.progresoSemanal span:nth-of-type(3)::first-line { color: var(--text-gray); }
+
+
+/* =======================================================
+   7. BARRA DE NAVEGACIÓN INFERIOR
+   ======================================================= */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 414px; 
+    height: 70px;
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--card-border);
+    z-index: 1000;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    gap: 4px;
+}
+
+.nav-item.active { color: var(--blue); }
+.nav-item .icon { font-size: 20px; }
+
+/* =======================================================
+   ESTILOS DE LOGIN Y REGISTRO
+   ======================================================= */
+.login-container { display: flex; flex-direction: column; justify-content: center; min-height: 85vh; }
+.app-title { text-align: center; font-size: 36px; font-weight: 700; color: var(--text-white); margin-bottom: 5px; }
+.app-subtitle { text-align: center; color: var(--text-gray); font-size: 14px; margin-bottom: 30px; }
+.caja-formulario { background-color: var(--card-main); padding: 30px 20px; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.input-form { width: 100%; padding: 14px; margin-bottom: 15px; background-color: var(--bg-dark); border: 1px solid var(--card-border); color: var(--text-white); border-radius: 12px; font-size: 15px; outline: none; transition: border-color 0.3s; }
+.input-form:focus { border-color: var(--blue); }
+.btn-enviar { width: 100%; padding: 14px; background-color: var(--blue); color: var(--text-white); border: none; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 10px; }
+.msg-error { color: var(--red); font-size: 14px; margin-bottom: 15px; text-align: center; font-weight: 500;}
+.msg-exito { color: var(--green); font-size: 14px; margin-bottom: 15px; text-align: center; font-weight: 500;}

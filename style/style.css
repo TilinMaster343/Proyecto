@@ -1,0 +1,790 @@
+/* =======================================================
+   1. VARIABLES DE COLOR EXACTAS (Basadas en tus fotos)
+   ======================================================= */
+:root {
+    --bg-dark: #080c16;        /* Azul marino súper oscuro (Fondo app) */
+    --card-main: #131b2c;      /* Azul marino un poco más claro (Tarjetas) */
+    --card-border: #1e293b;    /* Bordes sutiles */
+    
+    --blue: #1d4ed8;           /* Azul vibrante (Agua y Botón) */
+    --orange: #ea580c;         /* Naranja (Calorías) */
+    --purple: #9333ea;         /* Morado (Tiempo) */
+    --green: #10b981;          /* Verde (Locker y textos positivos) */
+    --red: #ef4444;            /* Rojo (Textos negativos) */
+    
+    --text-white: #f8fafc;
+    --text-gray: #94a3b8;
+}
+
+/* =======================================================
+   2. CONFIGURACIÓN BASE (El truco de pantalla de teléfono)
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+    background-color: #000000; 
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    margin: 0 auto;
+    max-width: 414px; 
+    min-height: 100vh;
+    padding: 24px 20px 90px 20px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255,255,255,0.05);
+}
+
+body > br { display: none; }
+.claseRutina br { display: none; }
+.progresoSemanal br { display: none; }
+
+/* Utilidades de Texto */
+.txt-verde { color: var(--green) !important; font-size: 13px; font-weight: 500; }
+.txt-rojo { color: var(--red) !important; font-size: 13px; font-weight: 500; }
+.txt-gris { color: var(--text-gray) !important; font-size: 13px; font-weight: 500; }
+.text-center { text-align: center; }
+
+/* =======================================================
+   3. SECCIÓN: BIENVENIDA
+   ======================================================= */
+.bienvenida {
+    color: var(--text-gray);
+    font-size: 14px;
+    margin-bottom: 24px;
+    text-transform: capitalize;
+}
+
+.bienvenida h1 {
+    color: var(--text-white);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: none;
+}
+
+/* =======================================================
+   4. SECCIÓN: ESTADÍSTICAS (LOS 4 CUADROS)
+   ======================================================= */
+.estadisticas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cuadroAgua, .cuadroCalorias, .cuadroTiempo, .cuadroLocker {
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 115px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cuadroAgua { background-color: var(--blue); }
+.cuadroCalorias { background-color: var(--orange); }
+.cuadroTiempo { background-color: var(--purple); }
+.cuadroLocker { background-color: var(--green); cursor: pointer; }
+
+.estadisticas p {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.estadisticas > div > span:nth-of-type(2) {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: auto; 
+    margin-bottom: 4px;
+    display: block;
+}
+
+.estadisticas > div > span:nth-of-type(3) {
+    font-size: 11px;
+    opacity: 0.8;
+    display: block;
+}
+
+/* Barra de Agua */
+.barra-base-agua {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.barra-progreso-agua {
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* =======================================================
+   5. SECCIÓN: CLASE RUTINA
+   ======================================================= */
+.claseRutina {
+    background-color: var(--card-main);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.rutina-titulo { 
+    display: block;
+    font-size: 18px; 
+    font-weight: 600; 
+}
+.rutina-dia {
+    display: block;
+    color: var(--text-gray);
+    font-size: 13px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.contador-ejercicios {
+    position: absolute;
+    top: 20px; 
+    right: 20px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Items de ejercicios */
+.ejercicio-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.ej-info {
+    display: flex;
+    flex-direction: column;
+}
+.ej-nombre {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+.ej-detalle {
+    color: var(--text-gray);
+    font-size: 13px;
+}
+
+.mas-ejercicios {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Botón de Comenzar */
+.boton {
+    display: block;
+    text-align: center;
+    background-color: var(--blue);
+    color: var(--text-white);
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.icon-btn {
+    margin-right: 5px;
+}
+
+/* =======================================================
+   6. SECCIÓN: PROGRESO SEMANAL
+   ======================================================= */
+.progresoSemanal {
+    background-color: var(--card-main);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 24px;
+}
+
+.progresoSemanal > p {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+}
+
+.barra-container {
+    width: 100%;
+}
+.barra-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+.barra-header span:last-child {
+    color: var(--text-white);
+    font-weight: 600;
+}
+.barra-bg {
+    width: 100%;
+    height: 6px;
+    background-color: #1e293b;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.barra-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+.fill-blue { background-color: var(--blue); }
+.fill-green { background-color: var(--green); }
+
+
+/* =======================================================
+   7. BARRA DE NAVEGACIÓN INFERIOR
+   ======================================================= */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 414px; 
+    height: 70px;
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--card-border);
+    z-index: 1000;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    gap: 4px;
+}
+
+.nav-item.active { color: var(--blue); }
+.nav-item .icon { font-size: 20px; }
+
+/* =======================================================
+   MODALES (ESTADOS VACÍOS E INPUTS)
+   ======================================================= */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 2000;
+}
+
+.modal-box {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background-color: var(--card-main);
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    width: 85%; max-width: 350px;
+    z-index: 2001;
+    color: var(--text-white);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.modal-box h3 { margin-bottom: 10px; font-size: 18px; }
+.modal-box p { color: var(--text-gray); font-size: 14px; margin-bottom: 20px; }
+
+/* Form inputs for Modals */
+.input-form {
+    width: 100%; padding: 14px; margin-bottom: 15px; 
+    background-color: var(--bg-dark); 
+    border: 1px solid var(--card-border); 
+    color: var(--text-white); border-radius: 12px; 
+    font-size: 15px; outline: none; transition: border-color 0.3s;
+}
+.input-form:focus { border-color: var(--blue); }
+.btn-enviar {
+    width: 100%; padding: 14px; background-color: var(--blue); 
+    color: var(--text-white); border: none; border-radius: 12px; 
+    font-weight: 600; font-size: 15px; cursor: pointer; 
+}
+
+/* =======================================================
+   ESTILOS DE LOGIN Y REGISTRO
+   ======================================================= */
+.login-container { display: flex; flex-direction: column; justify-content: center; min-height: 85vh; }
+.app-title { text-align: center; font-size: 36px; font-weight: 700; color: var(--text-white); margin-bottom: 5px; }
+.app-subtitle { text-align: center; color: var(--text-gray); font-size: 14px; margin-bottom: 30px; }
+.caja-formulario { background-color: var(--card-main); padding: 30px 20px; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.msg-error { color: var(--red); font-size: 14px; margin-bottom: 15px; text-align: center; font-weight: 500;}
+.msg-exito { color: var(--green); font-size: 14px; margin-bottom: 15px; text-align: center; font-weight: 500;}
+
+/* =======================================================
+   ESTILOS DE HORARIO SEMANAL
+   ======================================================= */
+.semana-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-main);
+    padding: 15px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+.flecha { font-size: 16px; cursor: pointer; padding: 5px; }
+.semana-texto { text-align: center; }
+.semana-texto .titulo { display: block; font-size: 16px; font-weight: 600; color: var(--text-white); }
+.semana-texto .fechas { display: block; font-size: 13px; color: var(--text-gray); margin-top: 4px; }
+
+.horario-stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.h-stat-box {
+    flex: 1;
+    background-color: var(--card-main);
+    padding: 15px 10px;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+.h-stat-num { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.h-stat-label { font-size: 11px; color: var(--text-gray); }
+
+.dias-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.dia-card {
+    background-color: var(--card-main);
+    border-radius: 20px;
+    padding: 20px;
+}
+.dia-hoy {
+    background-color: #0b1a3d; /* Azul oscuro especial para "hoy" */
+    border: 1px solid var(--blue);
+}
+.dia-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+.dia-titulo { font-size: 18px; font-weight: 600; }
+.dia-acciones { display: flex; align-items: center; gap: 10px; }
+.ej-count { font-size: 12px; background-color: var(--bg-dark); padding: 4px 10px; border-radius: 10px; color: var(--text-white); }
+.edit-icon { cursor: pointer; color: var(--text-gray); font-size: 14px; }
+
+.dia-ejercicios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ej-row {
+    background-color: var(--bg-dark);
+    padding: 12px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.ej-numero { background-color: var(--blue); color: var(--text-white); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.ej-nombre-h { flex: 1; font-size: 15px; }
+.ej-icon { color: var(--text-gray); opacity: 0.5; }
+
+.btn-agregar-ej {
+    width: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-gray);
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Modal Bottom */
+.modal-bottom {
+    top: auto !important;
+    bottom: 0 !important;
+    transform: translate(-50%, 0) !important;
+    width: 100% !important;
+    max-width: 414px !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding-bottom: 40px !important;
+}
+.orden-ejercicios { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.ej-edit-row {
+    background-color: var(--bg-dark); padding: 12px; border-radius: 12px;
+    display: flex; align-items: center; gap: 10px; font-size: 14px;
+}
+.agregar-lista { display: flex; flex-direction: column; gap: 8px; max-height: 150px; overflow-y: auto; }
+.add-ej-btn {
+    background-color: var(--bg-dark); padding: 12px; border-radius: 12px; color: var(--text-white); font-size: 14px; cursor: pointer;
+}
+
+/* =======================================================
+   ESTILOS DE ENTRENAMIENTO (SESION EN VIVO)
+   ======================================================= */
+.entreno-card-main {
+    background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop'); /* Placeholder image */
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    height: 300px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+.entreno-subcard {
+    background-color: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.btn-configurar {
+    width: 100%;
+    background-color: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-white);
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.entreno-card-purple {
+    background-color: #a825f7; /* Morado vibrante */
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: var(--text-white);
+    box-shadow: 0 8px 20px rgba(168, 37, 247, 0.3);
+}
+
+.entreno-card-descanso {
+    background-color: var(--card-main);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.btn-iniciar-descanso {
+    flex: 1;
+    background-color: var(--orange);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.btn-reset-descanso {
+    background-color: var(--bg-dark);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.entreno-card-series {
+    background-color: var(--card-main);
+    border-radius: 20px;
+    padding: 20px;
+}
+.serie-row {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+}
+.serie-row.activa {
+    background-color: rgba(33, 102, 255, 0.1); /* Fondo azul claro */
+    border: 1px solid var(--blue);
+}
+.serie-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+.serie-row.activa .serie-num {
+    background-color: var(--blue);
+}
+.serie-estado { flex: 1; font-size: 14px; color: var(--text-gray); }
+.serie-row.activa .serie-estado { color: var(--text-white); }
+
+.btn-registrar {
+    background-color: var(--blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-agregar-serie {
+    width: 100%;
+    background-color: rgba(255,255,255,0.05);
+    color: var(--text-gray);
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-finalizar-verde {
+    flex: 1;
+    background-color: var(--green);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-cambiar-morado {
+    flex: 1;
+    background-color: #a825f7;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =======================================================
+   ESTILOS DE ESTADISTICAS (STATS)
+   ======================================================= */
+.stat-card-green {
+    flex: 1;
+    background-color: var(--green);
+    color: var(--text-white);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+}
+.stat-card-blue {
+    flex: 1;
+    background-color: var(--blue);
+    color: var(--text-white);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(33, 102, 255, 0.3);
+}
+.stat-card-gold {
+    background-color: #d97706; /* Color dorado/anaranjado */
+    color: var(--text-white);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+}
+
+.stat-section {
+    background-color: var(--card-main);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.stat-ej-row {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.meta-row {
+    margin-bottom: 20px;
+}
+.meta-row:last-child {
+    margin-bottom: 0;
+}
+.peso-box {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.cambio-box {
+    background-color: rgba(255, 0, 0, 0.05); /* Fondo muy sutil rojo/verde dependiendo */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+.record-row {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.record-row:last-child { margin-bottom: 0; }
+
+/* =======================================================
+   ESTILOS DE PERFIL
+   ======================================================= */
+.perfil-card-blue {
+    background-color: var(--blue);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    color: var(--text-white);
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(33, 102, 255, 0.4);
+}
+.perfil-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.2);
+    margin: 0 auto 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+.perfil-nombre {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.perfil-edad {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.perfil-card-locker {
+    background-color: var(--card-main);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.locker-box-green {
+    background-color: var(--green);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-white);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.perfil-section {
+    background-color: var(--card-main);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.metrica-box {
+    flex: 1;
+    background-color: var(--bg-dark);
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.medida-row {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.medida-row:last-child { margin-bottom: 0; }
+.medida-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.agua-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+.gota-box {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0.3;
+}
+.gota-box.activa {
+    background-color: var(--blue);
+    opacity: 1;
+    box-shadow: 0 4px 10px rgba(33, 102, 255, 0.4);
+}
